@@ -1,0 +1,980 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  scroll-behavior: smooth;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  font-size: 90%; /* Reduce todo un 15% */
+}
+
+:root {
+  --background: rgb(24, 24, 24);
+  --second-background: rgb(21, 21, 21);
+  /*  Nav  */
+
+  --background-nav: rgba(15, 15, 15, 0.85);
+  --background-border-bottom: 1px solid rgba(100, 100, 100, 0.3);
+
+  /*Modo claro*/
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+}
+/* NAVBAR PRINCIPAL */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.6em 12%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--background-nav); /* fondo translúcido */
+  backdrop-filter: blur(12px); /* efecto vidrio */
+  border-bottom: var(--background-border-bottom);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* sombra sutil */
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+}
+
+ul {
+  display: flex;
+  align-items: center;
+  gap: 2.4em; /* reducido */
+}
+
+/* LINKS PRINCIPALES */
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 2.8em;
+}
+
+nav ul a {
+  color: white;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+nav ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #6cff52, #3ec5ff);
+  transition: all 0.3s ease-in-out;
+}
+
+nav ul a:hover::after {
+  width: 100%;
+}
+
+nav ul a:hover {
+  color: #6cff52;
+}
+
+/* LOGO */
+.logo {
+  font-size: 1.8em;
+  font-weight: 800;
+  background: linear-gradient(90deg, #6cff52, #3ec5ff);
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: all 0.3s ease-in-out;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+/* BOTON PRINCIPAL */
+nav .btn {
+  padding: 0.5em 1.2em;
+  font-size: 0.95em;
+  border-radius: 0.5em;
+  border: 2px solid transparent;
+  background: linear-gradient(90deg, #6cff52, #3ec5ff);
+  color: var(--background);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+nav .btn:hover {
+  background: transparent;
+  border: 2px solid #3ec5ff;
+  color: #3ec5ff;
+  transform: scale(1.05);
+}
+
+span {
+  background: linear-gradient(to right, #6cff52, #3ec5ff);
+  background-clip: text;
+  color: transparent;
+}
+
+/* ICONO DE MENU RESPONSIVO */
+#menu {
+  color: white;
+  font-size: 2.5em;
+  cursor: pointer;
+  display: none;
+  transition: color 0.3s ease;
+}
+
+#menu:hover {
+  color: #6cff52;
+}
+/* BOTON CAMBIO DE MODO AJUSTADO */
+#theme-toggle {
+  width: 2.6em; /* reducido del 3.2em */
+  height: 2.6em; /* reducido del 3.2em */
+  font-size: 1.2em; /* reducido del 1.5em */
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+  color: white;
+  position: relative;
+  z-index: 1100;
+}
+
+#theme-toggle:hover {
+  background: rgba(62, 197, 255, 0.2);
+  border-color: #3ec5ff;
+  transform: scale(1.1);
+  color: #6cff52;
+  box-shadow: 0 0 8px #3ec5ff, 0 0 16px #6cff52;
+}
+
+#theme-toggle i {
+  pointer-events: none;
+  transition: transform 0.4s ease-in-out, color 0.4s ease-in-out;
+}
+
+body.dark-mode #theme-toggle i {
+  transform: rotate(180deg);
+  color: #ffdd59;
+}
+
+section {
+  min-height: 100vh;
+  padding: 4% 12%; /* reducido */
+
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+section.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+section::after {
+  content: "";
+  display: block;
+  height: 50px;
+  background: linear-gradient(to right, #6cff52, #3ec5ff);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 50%);
+}
+
+#home {
+  background: linear-gradient(135deg, #121212, #1e1e1e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6em; /* reducido */
+  color: white;
+}
+
+#home img {
+  width: 14.4vw; /* reducido */
+  border-radius: 50%;
+  margin-top: 2.4em; /* reducido */
+  animation: float 6s ease-in-out infinite;
+}
+
+.info-box {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 0.4em; /* reducido */
+  max-width: 600px;
+}
+
+.info-box h1 {
+  font-size: 4em; /* reducido */
+  font-weight: 500;
+}
+
+.info-box h3 {
+  font-size: 1.6em; /* reducido */
+  font-weight: 400;
+}
+
+.info-box p {
+  opacity: 0.7;
+}
+
+.btn-box {
+  display: flex;
+  gap: 0.8em; /* reducido */
+}
+/* Botón base */
+.btnn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Botón con estilo "outline" */
+.btn-outline {
+  background-color: white;
+  color: var(--background);
+  border: 2px solid var(--background);
+}
+
+.btn-outline:hover {
+  background-color: var(--background);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 16px; /* reducido */
+  background-color: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #6cff52, #3ec5ff);
+}
+
+#about {
+  background-color: var(--background);
+  background: linear-gradient(135deg, #1a1a1a, #242424);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4em; /* reducido */
+}
+
+#about img {
+  width: 24vw; /* reducido */
+  border-radius: 1em;
+}
+
+.about-box {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 1.6em; /* reducido */
+}
+
+.about-box h1 {
+  font-size: 4em; /* reducido */
+}
+
+.about-box p {
+  color: white;
+  opacity: 0.8;
+}
+
+.skills {
+  display: flex;
+  text-align: left;
+  gap: 8em; /* reducido */
+}
+
+.skills ul {
+  font-size: 1.04em; /* reducido */
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  opacity: 0.8;
+  align-items: baseline;
+}
+
+.skills ul li span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em; /* reducido */
+  font-size: 1.04em; /* reducido */
+  transition: 0.3s ease-in-out;
+}
+.btn,
+.btn-box .btn {
+  transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 255, 200, 0.3);
+}
+
+.skills ul li span:hover {
+  transform: translateX(8px); /* reducido */
+}
+
+.skills ul li i {
+  font-size: 0.96em; /* reducido */
+}
+
+.about-box h2 {
+  font-size: 2em; /* reducido */
+}
+
+#services {
+  background-color: var(--background);
+  background: linear-gradient(135deg, #242424, #2e2e2e);
+}
+
+.header {
+  text-align: center;
+  font-size: 4em; /* reducido */
+  margin: 0.4em 0; /* reducido */
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* reducido */
+  gap: 1.6em; /* reducido */
+}
+
+.services-container .box img {
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.services-container .box:hover img {
+  transform: scale(1.1) rotate(3deg);
+  filter: brightness(1.1);
+}
+
+.box {
+  border: 3px solid rgb(49, 49, 49);
+  border-radius: 0.4em; /* reducido */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  object-fit: cover;
+  padding: 2.4em; /* reducido */
+  gap: 1.6em; /* reducido */
+  color: white;
+  cursor: pointer;
+  transition: ease-in-out;
+}
+
+.box:hover {
+  border: 3px solid rgb(100, 100, 100);
+}
+
+.box p {
+  opacity: 0.8;
+}
+
+.box h1 {
+  font-size: 1.6em; /* reducido */
+}
+
+.box img {
+  min-width: 20px; /* reducido */
+  border-radius: 0.4em; /* reducido */
+}
+/* === PROYECTOS === */
+#projects {
+  background: linear-gradient(135deg, #1c1c1c, #282828);
+  padding: 4% 8%;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  text-align: center; /* centra contenido */
+}
+
+#projects .header {
+  font-size: 3rem;
+  margin-bottom: 2em;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+section .projects-container {
+  display: flex;
+  justify-content: center; /* centra las tarjetas horizontalmente */
+  overflow: visible; /* evita que se corten los hover */
+  padding: 1em 0;
+}
+
+.projects-wrapper {
+  display: flex;
+  gap: 1.5em;
+  flex-wrap: wrap; /* permite que se acomoden proporcionalmente */
+  justify-content: center;
+  overflow: visible; /* hover visible */
+  padding-bottom: 1em;
+}
+
+.projects-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+.projects-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+.projects-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* === TARJETA DE PROYECTO === */
+.project-card {
+  background: #2b2b2b; /* modo noche */
+  color: white; /* color del texto fijo */
+  border-radius: 12px;
+  width: 300px; /* tamaño uniforme */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: visible; /* hover visible */
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 30px rgba(62, 197, 255, 0.5);
+}
+
+.project-card h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.8em;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+/* Links dentro de la tarjeta no cambian color */
+.project-card a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.project-card a:hover {
+  color: #3ec5ff; /* solo cambia color del link */
+}
+
+/* === BOTONES DE NAVEGACIÓN === */
+.proj-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(30, 30, 30, 0.6);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 0.4em 0.6em;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.proj-btn:hover {
+  background: rgba(62, 197, 255, 0.6);
+  color: #6cff52;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 0 12px #3ec5ff, 0 0 24px #6cff52;
+}
+
+.proj-btn.left {
+  left: -1.2em;
+}
+
+.proj-btn.right {
+  right: -1.2em;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .project-card {
+    width: 45%; /* se ajustan proporcionalmente */
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-wrapper {
+    gap: 1em;
+  }
+  .project-card {
+    width: 90%; /* ocupa casi todo el ancho */
+  }
+}
+
+#contact {
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4% 12%;
+  color: white;
+  background: linear-gradient(135deg, #1b1b1b, #272727);
+}
+
+#contact .header {
+  font-size: 4em;
+  margin-bottom: 1.6em;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6em;
+  width: 100%;
+  max-width: 600px;
+  background: rgba(30, 30, 30, 0.9);
+  padding: 2em;
+  border-radius: 1em;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.input-box span {
+  font-size: 1.2em;
+  margin-bottom: 0.4em;
+  background: linear-gradient(to right, #6cff52, #3ec5ff);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 500;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 0.8em 1em;
+  font-size: 1.04em;
+  border-radius: 0.6em;
+  border: none;
+  outline: none;
+  background-color: var(--second-background);
+  color: white;
+  transition: all 0.3s ease-in-out;
+}
+
+form input:focus,
+form textarea:focus {
+  background: rgba(62, 197, 255, 0.2);
+  box-shadow: 0 0 10px #3ec5ff;
+}
+
+form textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+form .btn {
+  width: 100%;
+  text-align: center;
+  padding: 0.8em;
+  font-size: 1.1em;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.6em;
+  background: linear-gradient(90deg, #6cff52, #3ec5ff);
+  color: var(--background);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+form .btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #3ec5ff, 0 0 25px #6cff52;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8em; /* reducido */
+  bottom: 0;
+  background-color: var(--background);
+  width: 100%;
+  padding: 4em 12%; /* reducido */
+}
+
+.col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em; /* reducido */
+}
+
+.col-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8em; /* reducido */
+}
+
+.col-box i {
+  font-size: 1.6em; /* reducido */
+}
+
+.col-box span {
+  font-size: 0.96em; /* reducido */
+}
+
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em; /* reducido */
+  color: white;
+  max-width: 500px;
+}
+
+.col-right span {
+  font-size: 1.04em; /* reducido */
+}
+
+.col-right .social-icons {
+  display: flex;
+  align-items: baseline;
+  justify-content: left;
+  gap: 0.8em; /* reducido */
+}
+
+.col-right.social-icons i {
+  font-size: 1.6em; /* reducido */
+  transition: 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.social-icons i:hover {
+  color: white;
+}
+
+/* Breadcrumb */
+.proj-breadcrumb {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.proj-breadcrumb a {
+  text-decoration: none;
+  color: var(--accent-color, #007bff);
+}
+
+.proj-breadcrumb a:hover {
+  color: var(--accent-hover, #0056b3);
+}
+
+/* Línea divisoria */
+.proj-divider {
+  border: 0;
+  height: 2px;
+  background-color: var(--accent-color, #007bff);
+  margin: 10px 0 20px 0;
+  border-radius: 1px;
+}
+
+/* Título de sección */
+.proj-header {
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+/* Grid de proyectos: máximo 4 columnas */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+/* Tarjeta de proyecto */
+.proj-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+}
+
+/* Overlay que cubre toda la tarjeta */
+.proj-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.3s ease;
+  z-index: 1;
+}
+
+.proj-card:hover::before {
+  background: rgba(0, 0, 0, 0.45); /* más oscuro al hover */
+}
+
+/* Imagen */
+.proj-card img {
+  width: 100%;
+  height: 100px; /* más compacto */
+  object-fit: cover;
+  border-radius: 8px;
+  transition: filter 0.3s ease;
+}
+
+/* Título y descripción */
+.proj-card h2 {
+  position: relative;
+  z-index: 2;
+  color: #222;
+  font-size: 1rem; /* tamaño reducido */
+  margin: 8px 5px 3px 5px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proj-card p {
+  position: relative;
+  z-index: 2;
+  font-size: 0.8rem; /* más pequeño */
+  text-align: center;
+  margin: 0 5px;
+  color: #333;
+  max-height: 35px; /* límite de altura */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Botón centrado */
+.proj-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  opacity: 0;
+  padding: 6px 14px; /* más pequeño */
+  font-size: 0.9rem; /* tamaño armonioso */
+  background-color: #4caf50;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+  transition: opacity 0.3s ease, background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+  pointer-events: auto;
+}
+
+/* Mostrar botón al hacer hover en la tarjeta */
+.proj-card:hover .proj-btn {
+  opacity: 1;
+}
+
+/* Animación al pasar sobre el botón */
+.proj-btn:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+  background-color: #45a049;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Grid de proyectos: máximo 4 columnas */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  ); /* ajustable a 4 columnas */
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+/*========================================*/
+
+@media (max-width: 968px) {
+  section {
+    padding: 8em 15%;
+  }
+  nav .btn {
+    display: none;
+  }
+  #menu {
+    display: block;
+  }
+  .links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background: rgba(15, 15, 15, 0.95);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 2em 0;
+    gap: 1.5em;
+    backdrop-filter: blur(10px);
+  }
+  .links a {
+    font-size: 1.6em;
+    color: white;
+  }
+
+  .links.active {
+    display: flex;
+  }
+  #home h1 {
+    font-size: 4em;
+  }
+
+  #home h3 {
+    font-size: 2em;
+  }
+  #home img {
+    width: 24vw;
+  }
+
+  #about {
+    flex-direction: column;
+  }
+  #about img {
+    width: 32vw;
+  }
+
+  #about h1 {
+    font-size: 3em;
+  }
+  #about ul {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 768px) {
+  #home h1 {
+    font-size: 2.5em;
+  }
+
+  #home h3 {
+    font-size: 1.5em;
+  }
+  #home img {
+    width: 32vw;
+  }
+  #about .skills {
+    gap: 3em;
+  }
+
+  #services .header {
+    font-size: 3em;
+  }
+
+  #contact .header {
+    font-size: 3em;
+  }
+  #contact .input-box span {
+    font-size: 1.2em;
+  }
+
+  .input-box input {
+    padding: 0.5em 1em;
+  }
+  .project-card {
+    min-width: 250px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 5em;
+    align-items: baseline;
+  }
+}
+
+nav.scrolled {
+  padding: 1em 12%;
+  background: rgba(15, 15, 15, 0.95);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}

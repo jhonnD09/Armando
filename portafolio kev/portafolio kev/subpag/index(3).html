@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>🧠 Comparador PHP vs JavaScript</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(to right, #e0f7fa, #fffde7);
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #004d40;
+            margin-bottom: 40px;
+        }
+
+        .selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        select, button {
+            padding: 10px;
+            font-size: 1em;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #00796b;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004d40;
+        }
+
+        .resultado {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .bloque {
+            flex: 1;
+            min-width: 300px;
+            background: #f1f8e9;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #cddc39;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #33691e;
+        }
+
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧠 Comparador PHP vs JavaScript</h1>
+
+    <div class="selector">
+        <select id="ejemplo">
+            <option value="imprimir mensaje">Imprimir mensaje</option>
+            <option value="condicional simple">Condicional simple</option>
+            <option value="bucle for">Bucle for</option>
+            <option value="función">Función</option>
+        </select>
+        <button onclick="mostrar()">Mostrar</button>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+
+    <script>
+        const ejemplos = {
+            "imprimir mensaje": {
+                php: {
+                    code: `<?php\necho "¡Hola mundo!";\n?>`,
+                    output: "¡Hola mundo!"
+                },
+                js: {
+                    code: `console.log("¡Hola mundo!");`,
+                    output: "¡Hola mundo!"
+                }
+            },
+            "condicional simple": {
+                php: {
+                    code: `<?php\n$edad = 20;\nif ($edad >= 18) {\n echo "Mayor de edad";\n}\n?>`,
+                    output: "Mayor de edad"
+                },
+                js: {
+                    code: `let edad = 20;\nif (edad >= 18) {\n console.log("Mayor de edad");\n}`,
+                    output: "Mayor de edad"
+                }
+            },
+            "bucle for": {
+                php: {
+                    code: `<?php\nfor ($i = 0; $i < 3; $i++) {\n echo $i . " ";\n}\n?>`,
+                    output: "0 1 2 "
+                },
+                js: {
+                    code: `for (let i = 0; i < 3; i++) {\n console.log(i);\n}`,
+                    output: "0\n1\n2"
+                }
+            },
+            "función": {
+                php: {
+                    code: `<?php\nfunction saludar() {\n return "Hola!";\n}\necho saludar();\n?>`,
+                    output: "Hola!"
+                },
+                js: {
+                    code: `function saludar() {\n return "Hola!";\n}\nconsole.log(saludar());`,
+                    output: "Hola!"
+                }
+            }
+        };
+
+        function mostrar() {
+            const valor = document.getElementById("ejemplo").value;
+            const ej = ejemplos[valor];
+
+            const html = `
+                <div class="bloque">
+                    <h2>PHP</h2>
+                    <strong>Salida simulada:</strong> ${ej.php.output}
+                    <pre>${ej.php.code}</pre>
+                </div>
+                <div class="bloque">
+                    <h2>JavaScript</h2>
+                    <strong>Salida en navegador:</strong> ${ej.js.output}
+                    <pre>${ej.js.code}</pre>
+                </div>
+            `;
+            document.getElementById("resultado").innerHTML = html;
+        }
+    </script>
+</body>
+</html>

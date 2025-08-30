@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Website</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <a href="#" class="logo"><span>Armando</span></a>
+
+      <ul class="links">
+        <li><a href="#home">Inicio</a></li>
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#projects">Proyectos</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <i class="bx bx-menu" id="menu"></i>
+
+      <button id="theme-toggle" class="theme-btn">
+        <i class="bx bx-moon"></i>
+      </button>
+      <a href="#contact" class="btn">Contáctame</a>
+    </nav>
+
+    <section id="home">
+      <img
+        src="/Assets/53f1dc10-e848-4988-87af-7bcaa1b8b1b8.jpg"
+        alt="Foto Armando"
+      />
+
+      <div class="info-box">
+        <h1><span>Hola, soy Armando</span></h1>
+        <h3><span>Desarrollador Web</span> de Venezuela</h3>
+        <p>
+          Tengo 18 años y soy un apasionado por la tecnología, el diseño web y
+          la programación. Me gusta crear páginas web modernas, rápidas y
+          fáciles de usar, mientras sigo aprendiendo y mejorando mis habilidades
+          cada día.
+        </p>
+      </div>
+
+      <div class="btn-box">
+        <div class="btnn">Hire</div>
+        <div class="btnn btn-outline">Contact Me</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about-box">
+        <div class="about-infor">
+          <h1><span>Sobre mí</span></h1>
+          <p>
+            Soy un estudiante de 18 años con interés en el desarrollo web y la
+            tecnología. Me gusta resolver problemas, aprender nuevas
+            herramientas y transformar ideas en proyectos reales. Sueño con
+            crecer como desarrollador full stack y trabajar en proyectos que
+            impacten de manera positiva a las personas.
+          </p>
+        </div>
+
+        <h2><span>Habilidades</span></h2>
+
+        <div class="skills">
+          <ul>
+            <li>
+              <span><i class="bx bx-chevron-right"></i> HTML</span>
+            </li>
+            <li>
+              <span><i class="bx bx-chevron-right"></i> CSS</span>
+            </li>
+            <li>
+              <span><i class="bx bx-chevron-right"></i> JavaScript</span>
+            </li>
+          </ul>
+          <ul>
+            <li>
+              <span><i class="bx bx-chevron-right"></i> React</span>
+            </li>
+            <li>
+              <span><i class="bx bx-chevron-right"></i> Node.js</span>
+            </li>
+            <li>
+              <span><i class="bx bx-chevron-right"></i> MySQL</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <img
+        src="/Assets/53f1dc10-e848-4988-87af-7bcaa1b8b1b8.jpg"
+        alt="Armando trabajando"
+      />
+    </section>
+
+    <section id="services">
+      <h1 class="header"><span>Servicios</span></h1>
+
+      <div class="services-container">
+        <div class="box">
+          <h1><span>Diseño Web</span></h1>
+          <p>
+            Creación de diseños atractivos, modernos y adaptados a cualquier
+            dispositivo. Me enfoco en que cada sitio sea visualmente agradable y
+            fácil de navegar.
+          </p>
+          <img src="web-design.jpg" alt="Diseño Web" />
+        </div>
+        <div class="box">
+          <h1><span>Desarrollo Web</span></h1>
+          <p>
+            Desarrollo sitios dinámicos y funcionales utilizando tecnologías
+            actuales. Desde páginas personales hasta aplicaciones web más
+            completas.
+          </p>
+          <img src="web-dev.jpg" alt="Desarrollo Web" />
+        </div>
+        <div class="box">
+          <h1><span>Diseño Gráfico</span></h1>
+          <p>
+            Apoyo visual para proyectos digitales: edición de imágenes, banners,
+            logotipos y contenido creativo que refuerce la identidad del sitio.
+          </p>
+          <img src="graphic.jpg" alt="Diseño Gráfico" />
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h1 class="header"><span>Mis Proyectos</span></h1>
+
+      <div class="projects-container">
+        <button class="proj-btn left" id="prev">
+          <i class="bx bx-chevron-left"></i>
+        </button>
+
+        <div class="projects-wrapper">
+          <div class="project-card">
+            <a href="/Pages/100OfCSS.html">
+              <img
+                src="/Assets/4340647f-f8bc-4284-98d8-3e0472fa3291.png"
+                alt="Projecto 100 Days of CSS"
+              />
+              <h2>100 Days of CSS</h2>
+              <p>Ejercicios de diseño para mejorar mis habilidades en CSS.</p>
+            </a>
+          </div>
+          <div class="project-card">
+            <a href="/Pages/varios.html">
+              <img
+                src="/Assets/Varios/Captura de pantalla 2025-08-14 193108.png"
+                alt="Proyectos Varios"
+              />
+              <h2>Proyectos Varios</h2>
+              <p>
+                Diferentes páginas y pruebas que he realizado mientras aprendo.
+              </p>
+            </a>
+          </div>
+          <div class="project-card">
+            <a href="/Pages/Proyectos-master/PaginaX/index.html">
+              <img
+                src="/Assets/Paginax/Captura de pantalla 2025-08-14 192308.png"
+                alt="Pagina X"
+              />
+              <h2>Primera Página</h2>
+              <p>Mi primer proyecto web</p>
+            </a>
+          </div>
+        </div>
+
+        <button class="proj-btn right" id="next">
+          <i class="bx bx-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h1 class="header"><span>Contacto</span></h1>
+
+      <form action="#">
+        <div class="input-box">
+          <span>Nombre completo</span>
+          <input type="text" placeholder="Escribe tu nombre completo" />
+        </div>
+        <div class="input-box">
+          <span>Correo electrónico</span>
+          <input type="text" placeholder="Escribe tu correo" />
+        </div>
+        <div class="input-box">
+          <span>Mensaje</span>
+          <input type="text" placeholder="Escribe tu mensaje" />
+        </div>
+
+        <div class="btn">Enviar</div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="col-left">
+        <div class="col-box">
+          <span><i class="bx bx-phone"></i> </span>
+          <span>+58 424-300-8622</span>
+        </div>
+        <div class="col-box">
+          <span><i class="bx bx-envelope"></i> </span>
+          <span>armandojesusdiazpizarro@gmail.com</span>
+        </div>
+      </div>
+      <div class="col-right">
+        <span>Sobre mis servicios</span>
+        <p>
+          Soy un joven de 18 años apasionado por la tecnología y el desarrollo
+          web. Me esfuerzo por entregar proyectos con calidad, creatividad y
+          atención al detalle.
+        </p>
+
+        <div class="social-icons">
+          <span><i class="bx bxl-facebook"></i></span>
+          <span><i class="bx bxl-instagram"></i></span>
+          <span><i class="bx bxl-linkedin"></i></span>
+          <span><i class="bx bxl-github"></i></span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Kevin Pinto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #1a1a1a;
+      --accent-color: #0077ff;
+      --card-bg: #f5f5f5;
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #f0f0f0;
+      --accent-color: #00bfff;
+      --card-bg: #1e1e1e;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      scroll-behavior: smooth;
+      background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+    }
+
+    body.dark-mode {
+      background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+      z-index: -1;
+    }
+
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      left: 80px;
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .dark-toggle:hover {
+      background-color: #005bb5;
+      transform: scale(1.05);
+    }
+
+    .social-fixed {
+      position: fixed;
+      bottom: 200px;
+      left: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      z-index: 999;
+    }
+
+    .social-fixed a img {
+      width: 30px;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+    }
+
+    .social-fixed a:hover img {
+      transform: scale(1.2);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 120px 20px 60px;
+      background-color: rgba(255,255,255,0.85);
+      transition: background-color 0.4s ease;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    body.dark-mode .hero {
+      background-color: rgba(18,18,18,0.85);
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--accent-color);
+    }
+
+    .hero h1 span {
+      font-weight: 300;
+      color: var(--text-color);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      font-style: italic;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: var(--text-color);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      background-color: var(--card-bg);
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: var(--accent-color);
+      color: white;
+    }
+
+    .section {
+      padding: 4rem 2rem;
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      margin: 2rem auto;
+      max-width: 1000px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: background-color 0.4s ease;
+    }
+
+    body.dark-mode .section {
+      background-color: rgba(18, 18, 18, 0.85);
+    }
+
+    h2 {
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    p {
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, background-color 0.4s ease;
+      text-align: center;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-card h3 {
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card a {
+      display: inline-block;
+      margin-top: 1rem;
+      text-decoration: none;
+      color: white;
+      background-color: var(--accent-color);
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .project-card a:hover {
+      background-color: #005bb5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="social-fixed">
+    <a href="https://github.com/kevinnavas929-sketch" target="_blank" title="GitHub">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" />
+    </a>
+    <a href="https://www.linkedin.com/checkpoint/challenge/AgH3wi3SP-gySAAAAZjS0L6Fd2sWYPvr2YJHwcqE_WnrCXgTohp9MvlJrXoa4OvZZ1gYoyVRICR0aEkQ6HYEVVKAfMMuyA?ut=3fVsDoujxlyXU1" target="_blank" title="LinkedIn">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" />
+    </a>
+    <a href="https://mail.google.com/mail/u/0/#inbox" title="gmail">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968534.png" alt="Email" />
+    </a>
+    <a href="https://www.instagram.com/kevinpinn__/" target="_blank" title="Instagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" />
+    </a>
+    <a href="https://x.com/kevinpinto929" target="_blank" title="Twitter">
+      <img src="https://img.freepik.com/vector-gratis/nuevo-diseno-icono-x-logotipo-twitter-2023_1017-45418.jpg?semt=ais_hybrid&w=740&q=80" alt="Twitter" />
+    </a>
+    <a href="https://www.facebook.com/kevin.pinto.180897?locale=es_LA" target="_blank" title="Facebook">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook" />
+    </a>
+  </div>
+
+    <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Modo Oscuro</button>
+
+  <div class="hero">
+    <h1><span>Hola, soy</span> <strong>Kevin Pinto</strong></h1>
+    <p>
+      Desarrollador web <strong>creativo</strong> e <strong>innovador</strong>, especializado en <span style="color:var(--accent-color); font-weight:bold;">frontend</span> y <span style="color:var(--accent-color); font-weight:bold;">backend</span>, con enfoque en <u>presentación visual</u>, <u>branding personal</u> y <u>experiencia de usuario</u>.
+    </p>
+    <nav>
+      <a href="#perfil">Perfil</a>
+      <a href="#informacion">Información</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#educacion">Educación</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#proyectos-finales">Proyectos</a>
+    </nav>
+  </div>
+
+  <div class="section" id="perfil">
+    <h2>Perfil</h2>
+    <p>Estudiante de TSU en Informática con sólidos conocimientos en herramientas ofimáticas y tecnologías web. Apasionado por aprender y resolver problemas, con enfoque colaborativo y capacidad de adaptación. Busco oportunidades de aprendizaje y mejora donde pueda contribuir mientras continúo desarrollándome profesionalmente.</p>
+  </div>
+
+  <div class="section" id="informacion">
+    <h2>Información</h2>
+    <p>Ubicación: Mariara, sector Guamacho
+norte, calle Jacinto Lara  #7<br>
+       Email: kevinnavas929@gmail.com.com<br>
+       Teléfono: (58) 04144911511<br>
+       Disponibilidad: Remota y presencial</p>
+  </div>
+
+  <div class="section" id="experiencia">
+    <h2>Experiencia</h2>
+    <p>He trabajado en proyectos de frontend y backend utilizando tecnologías como React, Django, Express y MongoDB. Me especializo en crear interfaces limpias, responsivas y con efectos visuales modernos que mejoran la experiencia del usuario. Henry Bootcamp | Desarrollador Web Full Stack (en progreso, autodidacta)</p>
+  </div>
+
+  <div class="section" id="educacion">
+    <h2>Educación</h2>
+    <p>Instituto Universitario de Tecnología de Administración Industrial Tecnico Superior Universitario en Informatica | En curso | 5to cuatrimestre<br>
+       Cursos especializados en UI/UX, branding digital y automatización de flujos de trabajo.</p>
+  </div>
+
+  <div class="section" id="habilidades">
+    <h2>Habilidades</h2>
+    <ul>
+      <li>Lenguajes y tecnologias:
+HTML, CSS, Python</li>
+      <li>Ofimatica: Excel, Microsoft Word</li>
+      
+    </ul>
+  </div>
+
+  <div class="section" id="proyectos-finales">
+    <h2>Proyectos Destacados</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>blog de consultorio odontologico</h3>
+        <p>Consultorio Odontológico Sonrisa Plena</p>
+        <a href="subpag/index (1).html" target="_blank">Ver proyecto</a>
+      </div>
+      <div class="project-card">
+        <h3>Evaluacion Social</h3>
+        <p>Pagina de reconocimiento y evaluacion social.</p>
+        <a href="subpag/index (2).html" target="_blank">Ver Proyecto</a>
+      </div>
+      <div class="project-card">
+        <h3>Comparador</h3>
+        <p>Comparador PHP y CSS</p>
+        <a href="subpag/index(3).html" target="_blank">Ver Proyecto</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Kevin Pinto. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+  </script>
+</body>
+</html>

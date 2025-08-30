@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edward Orellano - Portafolio Estudiante de Informática</title>
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="#" class="nav__logo">Edward Orellano</a>
+
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="#home" class="nav__link active-link">Inicio</a>
+            </li>
+            <li class="nav__item">
+              <a href="#about" class="nav__link">Sobre mí</a>
+            </li>
+            <li class="nav__item">
+              <a href="#experience" class="nav__link">Experiencia</a>
+            </li>
+            <li class="nav__item">
+              <a href="#skills" class="nav__link">Habilidades</a>
+            </li>
+            <li class="nav__item">
+              <a href="#projects" class="nav__link">Proyectos</a>
+            </li>
+            <li class="nav__item">
+              <a href="#contact" class="nav__link">Contacto</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="bx bx-menu"></i>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="home section" id="home">
+      <div class="home__container container grid">
+        <div class="home__data">
+          <h1 class="home__title">Hola, soy <span>Edward Orellano</span></h1>
+          <h3 class="home__subtitle">Estudiante de Informática & Barbero</h3>
+          <p class="home__description">
+            Estoy aprendiendo y creciendo en el desarrollo de aplicaciones web,
+            con conocimientos en JavaScript, HTML, CSS y Node.js. También me
+            dedico a la barbería, combinando creatividad y precisión en cada
+            corte.
+          </p>
+          <div class="home__buttons">
+            <a href="#contact" class="button button--primary">Contáctame</a>
+            <a href="#projects" class="button button--outline">Ver Proyectos</a>
+          </div>
+        </div>
+
+        <div class="home__img-wrapper">
+          <img
+            src="/Assets/WhatsApp Image 2025-08-22 at 4.21.29 PM.jpeg"
+            alt="Foto de perfil Edward Orellano"
+            class="home__img"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+      <div class="container">
+        <h2 class="section__title">Sobre mí</h2>
+        <div class="about__content grid">
+          <div class="about__img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80"
+              alt="Sobre Edward"
+              class="about__img"
+              loading="lazy"
+            />
+          </div>
+          <div class="about__text">
+            <p>
+              Soy estudiante de informática con experiencia inicial en
+              desarrollo web. Me gusta aprender haciendo, participando en
+              proyectos y resolviendo problemas prácticos. Mi enfoque es seguir
+              creciendo como programador mientras aplico mis conocimientos en
+              proyectos reales.
+            </p>
+            <p>
+              Además, soy barbero, lo que me ha enseñado a ser preciso, creativo
+              y responsable con cada trabajo. Esta combinación de habilidades
+              técnicas y manuales me permite tener una perspectiva única en todo
+              lo que hago.
+            </p>
+            <ul class="about__details">
+              <li><strong>Ubicación:</strong> Caracas, Venezuela</li>
+              <li><strong>Email:</strong> edward.orellano@example.com</li>
+              <li><strong>Teléfono:</strong> +58 0414 1234567</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <h2 class="section__title">Habilidades</h2>
+        <div class="skills__grid">
+          <div class="skill__category">
+            <h3>Desarrollo Web</h3>
+            <ul>
+              <li>HTML5, CSS3, SASS</li>
+              <li>JavaScript básico y ES6</li>
+              <li>React (aprendizaje en curso)</li>
+            </ul>
+          </div>
+          <div class="skill__category">
+            <h3>Backend</h3>
+            <ul>
+              <li>Node.js básico</li>
+              <li>APIs REST simples</li>
+              <li>MySQL básico</li>
+            </ul>
+          </div>
+          <div class="skill__category">
+            <h3>Otras habilidades</h3>
+            <ul>
+              <li>Git & GitHub</li>
+              <li>Creatividad y precisión en barbería</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <h2 class="section__title">Proyectos</h2>
+        <div class="projects__grid">
+          <!-- Proyecto 1: Página de Barbería -->
+          <article class="project__card">
+            <img
+              src="/Assets/Captura de pantalla 2025-08-29 151014.png"
+              alt="Proyecto: Página de Barbería"
+              loading="lazy"
+            />
+            <h3>Barber House</h3>
+            <p>
+              Sitio web moderno para una barbería, con diseño responsivo,
+              sección de servicios, galería de estilos y formulario de reservas
+              en línea.
+            </p>
+
+            <a
+              href="/Pages/Evaluacion/Evaluacion/index.html"
+              class="button button--small button--outline"
+              >Ver Proyecto</a
+            >
+          </article>
+
+          <!-- Proyecto 2: App de Pedidos -->
+          <article class="project__card">
+            <img
+              src="/Assets/Captura de pantalla 2025-08-29 150846.png"
+              alt="Proyecto: App de pedidos"
+              loading="lazy"
+            />
+            <h3>Aplicación de Pedidos</h3>
+            <p>
+              Aplicación sencilla para gestionar pedidos de productos. Permite
+              al usuario seleccionar artículos, agregarlos al carrito y
+              confirmar la orden de manera fácil e intuitiva.
+            </p>
+
+            <a
+              href="/Pages/index-2.html"
+              class="button button--small button--outline"
+              >Ver Proyecto</a
+            >
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <h2 class="section__title">Contacto</h2>
+        <form action="#" class="contact__form" id="contact-form">
+          <div class="form-group">
+            <label for="name">Nombre Completo</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Tu nombre completo"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Correo Electrónico</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Tu correo"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Escribe tu mensaje aquí"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="button button--primary">
+            Enviar Mensaje
+          </button>
+        </form>
+        <div class="contact__info">
+          <p><i class="bx bx-map"></i> Caracas, Venezuela</p>
+          <p><i class="bx bx-envelope"></i> edward.orellano@example.com</p>
+          <p><i class="bx bx-phone"></i> +58 0414 1234567</p>
+          <div class="contact__socials">
+            <a href="#" aria-label="Facebook"
+              ><i class="bx bxl-facebook"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="bx bxl-instagram"></i
+            ></a>
+            <a href="#" aria-label="LinkedIn"
+              ><i class="bx bxl-linkedin"></i
+            ></a>
+            <a href="#" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <p>© 2025 Edward Orellano. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="js.js"></script>
+  </body>
+</html>

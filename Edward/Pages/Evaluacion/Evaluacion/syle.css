@@ -1,0 +1,493 @@
+/* General Styles */
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #0465b9; /* Gris para texto secundario */
+    --accent-color: #e40b0b; /* Verde para acentos/botones */
+    --background-light: #f8f9fa; /* Fondo claro */
+    --background-dark: #0e82f7; /* Fondo oscuro (para footer, etc.) */
+    --text-light: #ffffff; /* Texto claro */
+    --text-dark: #f70707; /* Texto oscuro */
+    --border-color: #dee2e6; /* Color de borde */
+    --shadow-color: rgba(212, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+}
+
+h1, h2, h3 {
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+/* Header */
+.main-header {
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    padding: 15px 0;
+    box-shadow: var(--shadow-color) 0px 2px 4px;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header h1 {
+    color: var(--text-light);
+    margin: 0;
+}
+
+.main-header nav ul {
+    list-style: none;
+}
+
+.main-header nav ul li {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+.main-header nav ul li a {
+    color: var(--text-light);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.main-header nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1500x800/007bff/ffffff?text=Fondo+de+Organización') no-repeat center center/cover;
+    color: var(--text-light);
+    padding: 100px 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-content h2 {
+    color: var(--text-light);
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* About Section */
+.about-section {
+    padding: 60px 0;
+    background-color: var(--background-light);
+    text-align: center;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.about-item {
+    background-color: var(--text-light);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-color) 0px 4px 12px;
+    transition: transform 0.3s ease;
+}
+
+.about-item:hover {
+    transform: translateY(-5px);
+}
+
+.about-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* Form Sections (Personal and Messaging) */
+.form-section, .messaging-section {
+    padding: 60px 0;
+    background-color: var(--background-light);
+    text-align: center;
+}
+
+.short-form, .message-form {
+    max-width: 600px;
+    margin: 40px auto 0;
+    background-color: var(--text-light);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-color) 0px 4px 12px;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-section .btn, .messaging-section .btn {
+    width: auto;
+    padding: 12px 30px;
+    font-size: 1.1em;
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-contact, .social-media {
+    flex: 1;
+    min-width: 250px;
+    text-align: left;
+}
+
+.footer-contact h3, .social-media h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.social-media a {
+    color: var(--text-light);
+    font-size: 1.8em;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.social-media a:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 0.85em;
+    color: var(--secondary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-header nav ul {
+        margin-top: 15px;
+        padding: 0;
+    }
+
+    .main-header nav ul li {
+        margin: 0 10px;
+    }
+
+    .hero-content h2 {
+        font-size: 2.2em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-contact, .social-media {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 60px 0;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8em;
+    }
+
+    .hero-content p {
+        font-size: 0.9em;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .form-section .btn, .messaging-section .btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+    /* --- Estilos para Imágenes --- */
+
+.image-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: var(--background-light);
+}
+
+.image-section h2 {
+    margin-bottom: 40px;
+}
+
+.responsive-image {
+    max-width: 100%; /* Asegura que la imagen no se desborde del contenedor */
+    height: auto;   /* Mantiene la proporción de la imagen */
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    box-shadow: var(--shadow-color) 0px 8px 20px; /* Sombra sutil para profundidad */
+    margin-bottom: 20px;
+}
+
+/* Estilos para la Galería de Imágenes */
+.gallery-section {
+    padding: 60px 0;
+    background-color: var(--background-light);
+    text-align: center;
+}
+
+.gallery-section h2 {
+    margin-bottom: 40px;
+}
+
+.image-grid {
+    display: grid;
+    /* Coloca las columnas automáticamente, mínimo 250px, máximo 1fr */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* Espacio entre las imágenes */
+    margin-top: 40px;
+}
+
+.image-item {
+    background-color: var(--text-light);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-color) 0px 4px 12px;
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.image-item:hover {
+    transform: translateY(-5px); /* Pequeño efecto al pasar el ratón */
+}
+
+.image-item img {
+    max-width: 100%;
+    height: 200px; /* Altura fija para que todas las imágenes en la grilla tengan el mismo tamaño */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin distorsionarse */
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.image-item p {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+}
+
+/* --- Adaptación a Dispositivos Móviles para la Galería --- */
+@media (max-width: 768px) {
+    .image-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Más pequeñas en tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .image-grid {
+        grid-template-columns: 1fr; /* Una columna en móviles pequeños */
+    }
+
+    .image-item img {
+        height: 180px; /* Ajusta la altura para móviles */
+    }
+}
+/* --- Estilos para el Logo --- */
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Alinea verticalmente los elementos en el header */
+}
+
+/* Estilos para el enlace del logo */
+.logo-link {
+    display: flex; /* Para alinear el logo y el texto si están juntos */
+    align-items: center;
+    text-decoration: none; /* Quita el subrayado predeterminado del enlace */
+}
+
+/* Estilos para la imagen del logo (Opción 1) */
+.logo {
+    height: 50px; /* Define una altura fija para el logo */
+    width: auto; /* Mantiene la proporción de la imagen */
+    margin-right: 15px; /* Espacio si hay texto al lado (no aplica en Opción 1) */
+}
+
+/* Estilos para la imagen del logo (Opción 2 - si usas un icono y H1) */
+.logo-icon {
+    height: 40px; /* Un poco más pequeño si es solo un icono */
+    width: auto;
+    margin-right: 10px; /* Espacio entre el icono y el H1 */
+}
+
+/* Contenedor para el logo y el H1 (Opción 2) */
+.brand-identity {
+    display: flex;
+    align-items: center;
+}
+
+.brand-identity h1 {
+    color: var(--text-light); /* Asegura que el H1 sea blanco en el header oscuro */
+    margin: 0; /* Elimina el margen inferior predeterminado del H1 */
+    font-size: 1.8em; /* Ajusta el tamaño del título */
+}
+
+
+/* --- Media Queries (Adaptación Responsiva) --- */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo-link {
+        margin-bottom: 15px; /* Espacio debajo del logo en móviles */
+    }
+
+    .brand-identity {
+        flex-direction: column;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .logo-icon {
+        margin-right: 0;
+        margin-bottom: 5px; /* Espacio entre icono y H1 en columna */
+    }
+
+    .main-header nav ul {
+        margin-top: 0; /* Ya lo habíamos definido, pero para asegurar */
+        padding: 0;
+    }
+}
+
+/* Para centrar texto dentro de un contenedor */
+.my-text-container {
+    text-align: center; /* Alinea el texto y elementos inline (como <img>) al centro */
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+/* Ejemplo de uso en HTML:
+<div class="my-text-container">
+    <p>Este texto estará centrado.</p>
+    <img src="ruta/a/tu/imagen.jpg" alt="Imagen centrada">
+</div>
+*/
+}
